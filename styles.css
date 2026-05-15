@@ -1,0 +1,75 @@
+@font-face {
+    font-family: myFont; 
+    src: url('fonts/Dongle-Regular.ttf') format('truetype');
+}
+body{
+    background-image: linear-gradient(to top, #16A085, #140C30);
+    min-height: 100vh;
+}
+header{
+    display: flex;
+    align-items: center;
+}
+h1 {
+    font-family: myFont;
+    font-size: 60px;
+    letter-spacing: 2px;
+    text-align: left;
+    color: #16A085;
+    margin-right: 50px;
+}
+nav {
+    width: 80%;
+    position: sticky;
+    top: 2rem;
+    z-index: 100;
+
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter:blur(18px) saturate(180%);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+.nav-pill {
+    position: absolute; /* pozwala na swobodne poruszanie się elementu */
+    top: 5px; /*określa odległość między górną krawędzią a elementem */
+    height: calc(100% - 10px); /*wysokość elementu na stronie internetowej*/
+    background: rgba(255, 255, 255, 0.22);  /*kolor tła elementu*/ 
+    border-radius: 50px; /*zaokrąglenie krawędzi elementu*/
+    box-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.15), /*dodaje cień do elementu*/
+        inset 0 1px 0 rgba(255, 255, 255, 0.6); /*dodaje wewnętrzny cień do elementu*/
+    transition: left 0.45s cubic-bezier(0.25, 0.1, 0.25, 1), /*dodaje animację przejścia do elementu*/
+                width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);   /*dodaje animację przejścia do elementu*/
+                pointer-events: none;
+                z-index: 0;
+}
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 100px;
+}
+
+nav ul li a{
+    font-family: myFont;
+    font-size: 28px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.65);
+    display: block;
+    transition: color 0.3s ease;
+    line-height: 1.4;
+    
+}
+nav ul li a.active {
+    color: #fff;
+}
+
+nav ul li a:hover:not(.active) {
+    color: #acffff;
+}
